@@ -7,7 +7,10 @@ import json, os, random
 from datetime import datetime
 from PIL import Image
 import numpy as np
-import tensorflow as tf
+try:
+    import tensorflow as tf
+except ImportError:
+    tf = None
 
 # ---------- App Setup ----------
 st.set_page_config(page_title="Smart Farmer AI", layout="centered")
@@ -53,13 +56,16 @@ def update_user(email, data):
 # ---------- Load Model ----------
 @st.cache_resource
 def load_model():
+    if tf is None:
+        st.warning("⚠️ TensorFlow not available — using demo predictions.")
+        return None
     try:
         model = tf.keras.models.load_model("model.h5")
         st.success("✅ AI Model loaded successfully")
-    except:
-        st.warning("⚠️ No model found. Demo predictions will be used.")
-        model = None
-    return model
+        return model
+    except Exception as e:
+        st.warning(f"⚠️ Model not found or failed to load ({e}). Using demo predictions.")
+        return None
 
 model = load_model()
 
