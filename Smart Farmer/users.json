@@ -1,0 +1,19 @@
+{
+  "chepkorirfancy74@gmail.com": {
+    "password": "1234",
+    "verified": false,
+    "verification_code": "5485",
+    "free_scans_left": 2,
+    "subscription": null,
+    "registered_at": "2025-10-07T21:54:06.074488",
+    "reset_code": "8005"
+  },
+  "fancychepkorir677@gmail.com": {
+    "password": "1234",
+    "verified": true,
+    "verification_code": "4450",
+    "free_scans_left": 1,
+    "subscription": null,
+    "registered_at": "2025-10-07T22:08:34.288509"
+  }
+}
